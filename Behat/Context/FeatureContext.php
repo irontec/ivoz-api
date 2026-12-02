@@ -43,6 +43,8 @@ class FeatureContext extends RawMinkContext implements Context, SnippetAccepting
 
     private string $filesPath;
 
+    private string $loginPassword;
+
     /**
      * @var array<string, array{path: string, mimeType: string, filename: string}>
      */
@@ -67,6 +69,10 @@ class FeatureContext extends RawMinkContext implements Context, SnippetAccepting
             $container->getParameter('behat.feature_context.admin_repository')
         );
         $this->filesPath = $container->getParameter('behat.feature_context.files_path');
+
+        $this->loginPassword = $container->hasParameter('behat.feature_context.login_password')
+            ? $container->getParameter('behat.feature_context.login_password')
+            : 'changeme';
     }
 
     /**
@@ -288,7 +294,7 @@ class FeatureContext extends RawMinkContext implements Context, SnippetAccepting
             $this->locatePath($endpoint),
             [
                 $userFld => $username,
-                'password' => 'changeme'
+                'password' => $this->loginPassword
             ]
         );
 
