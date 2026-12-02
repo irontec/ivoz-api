@@ -268,6 +268,15 @@ class FeatureContext extends RawMinkContext implements Context, SnippetAccepting
     }
 
     /**
+     * Password the login steps send. Override it in the project context
+     * when its fixtures use another one.
+     */
+    protected function getLoginPassword(): string
+    {
+        return 'changeme';
+    }
+
+    /**
      * @param string $username
      * @return string | null
      * @throws \Exception
@@ -288,7 +297,7 @@ class FeatureContext extends RawMinkContext implements Context, SnippetAccepting
             $this->locatePath($endpoint),
             [
                 $userFld => $username,
-                'password' => 'changeme'
+                'password' => $this->getLoginPassword()
             ]
         );
 
